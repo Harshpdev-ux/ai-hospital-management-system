@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patients</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #f4f7fb;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+        }
+
+        .btn {
+            background: #007bff;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .section-box {
+            background: white;
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            color: #007bff;
+            margin-bottom: 20px;
+        }
+
+        /* CARD STYLE */
+        .cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .card {
+            background: #f9fbff;
+            padding: 18px;
+            border-radius: 12px;
+            width: 250px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+
+        .name {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .time {
+            margin-bottom: 6px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .empty {
+            text-align: center;
+            color: gray;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h2>👨‍⚕️ Patients</h2>
+    <a href="/doctor_dashboard" class="btn">⬅ Back</a>
+</div>
+
+<div class="container">
+    <div class="section-box">
+
+        {% if data %}
+        <div class="cards">
+            {% for p in data %}
+                <div class="card">
+                    <div class="name">👤 {{ p[0] }}</div>
+                    <div class="time">🕒 {{ p[1] }}</div>
+                    <div class="status">{{ p[2] }}</div>
+                </div>
+            {% endfor %}
+        </div>
+        {% else %}
+            <p class="empty">No patients yet.</p>
+        {% endif %}
+
+    </div>
+</div>
+
+</body>
+</html>

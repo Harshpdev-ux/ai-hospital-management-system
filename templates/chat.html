@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Medical Assistant</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: linear-gradient(135deg, #eef2f7, #e3ecff);
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+        }
+
+        .top-bar h2 {
+            margin: 0;
+            color: #333;
+        }
+
+        .back-btn {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .chat-wrapper {
+            max-width: 750px;
+            margin: 20px auto;
+        }
+
+        .section-box {
+            background: white;
+            border-radius: 20px;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: linear-gradient(90deg,#007bff,#0056b3);
+            color: white;
+            padding: 18px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .chat-box {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f9fbff;
+
+            display: flex;              /* 🔥 ADD THIS */
+            flex-direction: column;     /* 🔥 ADD THIS */
+        }
+
+        .message {
+            padding: 10px 14px;
+            margin: 8px 0;
+            border-radius: 16px;
+            max-width: fit-content;   /* 🔥 KEY FIX */
+            display: inline-block;    /* 🔥 prevents stretching */
+        }
+
+        .user {
+            background: linear-gradient(135deg,#007bff,#0056b3);
+            color: white;
+            margin-left: auto;
+            max-width: fit-content;   /* 🔥 FIX */
+        }
+
+        .bot {
+            background: #eef2f7;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .chat-options {
+            padding: 15px;
+            border-top: 1px solid #eee;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        /* 🔥 PERFECT BUTTON SIZE */
+        button {
+            min-width: 150px;
+            max-width: 180px;
+            padding: 10px 14px;
+            border-radius: 25px;
+            border: none;
+            background: linear-gradient(135deg,#007bff,#0056b3);
+            color: white;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.25s ease;
+            text-align: center;
+        }
+
+        /* Hover */
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(0,123,255,0.3);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,123,255,0.3);
+        }
+
+        input[type="date"] {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            width: 180px;
+        }
+        
+    </style>
+</head>
+
+<body>
+
+<div class="top-bar">
+    <h2>💬 AI Assistant</h2>
+    <a href="/dashboard" class="back-btn">⬅ Back</a>
+</div>
+
+<div class="chat-wrapper">
+    <div class="section-box">
+
+        <div class="chat-header">
+            AI Medical Assistant
+        </div>
+
+        <div class="chat-box" id="chatBox"></div>
+        <div class="chat-options" id="options"></div>
+
+    </div>
+</div>
+
+<script>
+
+let datePickerShown = false;
+
+// ---------------- ADD MESSAGE ----------------
+function addMessage(text, type) {
+    let div = document.createElement("div");
+    div.className = "message " + type;
+    div.innerHTML = text;
+    document.getElementById("chatBox").appendChild(div);
+    document.getElementById("chatBox").scrollTop = 9999;
+}
+
+// ---------------- SEND MESSAGE ----------------
+function sendMessage(msg) {
+    addMessage(msg, "user");
+
+    fetch("/chat", {
+        method: "POST",
+        headers: {"Content-Type": "application/x-www-form-urlencoded"},
+        body: "message=" + msg
+    })
+    .then(res => res.json())
+    .then(data => {
+        addMessage(data.reply, "bot");
+
+        updateOptions(data.options, data.reply, data.show_date_picker);
+
+        if (data.redirect) {
+            setTimeout(() => {
+                window.location.href = data.redirect;
+            }, 1000);
+        }
+    });
+}
+
+// ---------------- UPDATE OPTIONS ----------------
+function updateOptions(options, reply, showDatePicker=false) {
+
+    let box = document.getElementById("options");
+    box.innerHTML = "";
+
+    if (!showDatePicker) {
+        datePickerShown = false;
+    }
+
+    // BUTTONS
+  // ❌ Don't add options if date picker is active
+    if (options && options.length > 0 && !showDatePicker) {
+        options.forEach(opt => {
+            box.innerHTML += `<button onclick="sendMessage('${opt.toLowerCase()}')">${opt}</button>`;
+        });
+    }
+    // DATE PICKER
+    if (!datePickerShown && showDatePicker) {
+        datePickerShown = true;
+
+        let today = new Date();
+        let tomorrow = new Date();
+        tomorrow.setDate(today.getDate() + 1);
+
+        let dayAfter = new Date();
+        dayAfter.setDate(today.getDate() + 2);
+
+        function format(d) {
+            return d.toISOString().split("T")[0];
+        }
+
+        box.innerHTML += `
+            <button onclick="sendMessage('${format(today)}')">Today</button>
+            <button onclick="sendMessage('${format(tomorrow)}')">Tomorrow</button>
+            <button onclick="sendMessage('${format(dayAfter)}')">Day After</button>
+            <br>
+            <input type="date" id="customDate">
+            <button onclick="sendCustomDate()">Select Date</button>
+        `;
+    }
+}
+
+// ---------------- CUSTOM DATE ----------------
+function sendCustomDate() {
+    let date = document.getElementById("customDate").value;
+    if (date) sendMessage(date);
+}
+
+// INIT
+addMessage("👋 What symptoms are you facing?", "bot");
+updateOptions(["Fever","Skin Rash","Chest Pain","Joint Pain"], "", false);
+
+</script>
+
+</body>
+</html>

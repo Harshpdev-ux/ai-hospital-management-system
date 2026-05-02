@@ -1,0 +1,20 @@
+@app.route("/book/<doctor>")
+def book(doctor):
+    if "user_id" not in session:
+        return redirect("/")
+
+    # Map doctor name to id
+    doctor_map = {
+        "General Physician": 1,
+        "Cardiologist": 2,
+        "Neurologist": 3
+    }
+
+    doctor_id = doctor_map.get(doctor)
+
+    time = book_appointment(session["user_id"], doctor_id)
+
+    if time:
+        return f"Appointment booked at {time}"
+    else:
+        return "No slots available"

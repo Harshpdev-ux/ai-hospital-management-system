@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #f4f7fb;
+        }
+
+        .header {
+            background: linear-gradient(90deg,#007bff,#0056b3);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .nav a {
+            color: white;
+            margin-left: 20px;
+            text-decoration: none;
+        }
+
+        .main {
+            padding: 30px;
+        }
+
+        .section {
+            margin-top: 40px;
+        }
+
+        .section-box {
+            background: white;
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        }
+
+        .box {
+            min-width: 240px;
+            background: #f9fbff;
+            margin: 10px;
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .box:hover {
+            transform: translateY(-5px);
+        }
+
+        .box img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+        }
+
+        .btn {
+            background: #28a745;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .carousel {
+            overflow: hidden;
+        }
+
+        .slider {
+            display: flex;
+            gap: 10px;
+        }
+
+        .cards {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            flex: 1;
+            min-width: 200px;
+            background: #f9fbff;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .card a {
+            background: #007bff;
+            color: white;
+            padding: 8px 12px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .about-grid {
+            display: flex;
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        .icon-box {
+            width: 35px;
+            height: 35px;
+            background: #007bff;
+            color: white;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .footer {
+            background: #0d1b2a;
+            color: white;
+            padding: 40px;
+            margin-top: 50px;
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .carousel {
+            overflow: hidden;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .slider {
+            display: flex;
+            gap: 20px;
+            will-change: transform;
+        }
+
+        .box {
+            min-width: 250px;   /* IMPORTANT */
+            max-width: 250px;
+            flex-shrink: 0;
+
+            background: #f9fbff;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .box img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+        }
+
+        .btn {
+            display: inline-block;
+            margin: 5px;
+            background: #28a745;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .section-title .icon {
+            font-size: 22px;
+        }
+
+        .section-title h2 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .section-title .icon {
+            font-size: 22px;
+        }
+
+        .section-title h2 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .card-icon {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .card h3 {
+            margin: 10px 0;
+        }
+
+        .card-icon {
+            width: 55px;
+            height: 55px;
+            background: #e6f0ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-size: 24px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h2>🏥 Lifeline Hospital</h2>
+    <div class="nav">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/doctors">Doctors</a> <!-- 🔥 ADDED -->
+        <a href="/chat">Chat</a>
+        <a href="/appointments">Appointments</a>
+        <a href="/history">History</a>
+        <a href="/profile">Profile</a>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<div class="main">
+
+    <h1>Welcome, {{ username }} 👋</h1>
+
+    <!-- FACILITIES -->
+    <div class="section">
+        <div class="section-box">
+            <h2>🏥 Our Facilities</h2>
+            <div class="carousel">
+                <div class="slider">
+                    {% for f in facilities %}
+                    <div class="box">
+                        <img src="{{ f.image }}">
+                        <h3>{{ f.name }}</h3>
+                        <p>{{ f.description }}</p>
+                        <a class="btn" href="/book_facility/{{ f.name }}">Book</a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+<div class="section">
+    <div class="section-box">
+
+        <!-- 🔥 LABEL ADDED -->
+        <div class="section-title">
+            <span class="icon">👨‍⚕️</span>
+            <h2>Top Doctors</h2>
+        </div>
+
+        <!-- 🔥 YOUR SAME SLIDER (UNCHANGED) -->
+        <div class="carousel">
+            <div class="slider" id="slider">
+
+                {% for doc in top_doctors %}
+                <div class="box">
+                    <img src="{{ doc.image }}">
+                    <h3>{{ doc.name }}</h3>
+                    <p>{{ doc.specialization }}</p>
+                    <p><b>{{ doc.experience }} yrs experience</b></p>
+                    <a class="btn" href="/doctor/{{ doc.id }}">View Profile</a>
+                    <a class="btn" href="/book/{{ doc.specialization }}">Book</a>
+                </div>
+                {% endfor %}
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- FEATURES -->
+<div class="section">
+    <div class="section-box">
+
+        <div class="section-title">
+            <span class="icon">⚙️</span>
+            <h2>Quick Actions</h2>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="card-icon">🤖</div>
+                <h3>Chatbot</h3>
+                <a href="/chat">Open</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📅</div>
+                <h3>Appointments</h3>
+                <a href="/appointments">View</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📜</div>
+                <h3>History</h3>
+                <a href="/history">View</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">👤</div>
+                <h3>Profile</h3>
+                <a href="/profile">Open</a>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+    <!-- REVIEWS -->
+    <div class="section">
+        <div class="section-box">
+            <h2>⭐ Patient Reviews</h2>
+            <div class="carousel">
+                <div class="slider">
+                    {% for r in reviews %}
+                    <div class="box">
+                        <img src="{{ r.image }}">
+                        <h3>{{ r.name }}</h3>
+                        <p>{{ r.feedback }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+    <div class="section">
+        <div class="section-box">
+            <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3" style="width:100%;border-radius:12px;">
+
+            <div class="about-grid">
+                <div>
+                    <h2>About Us</h2>
+                    <p>Lifeline Hospital is an AI-powered healthcare system helping patients with diagnosis and booking.</p>
+                    <p>📍 Pune, India</p>
+                    <p>📞 +91 9876543210</p>
+                    <p>✉ lifelinehospital@gmail.com</p>
+                </div>
+
+                <div>
+                    <h2>Services</h2>
+                    <p><span class="icon-box">🧠</span> AI Diagnosis</p>
+                    <p><span class="icon-box">📅</span> Booking</p>
+                    <p><span class="icon-box">💉</span> Tests</p>
+                    <p><span class="icon-box">📊</span> History</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="footer">
+    <div class="footer-grid">
+        <div>
+            <h3>Lifeline Hospital</h3>
+            <p>Pune, India</p>
+        </div>
+        <div>
+            <h3>Quick Links</h3>
+            <p>Find Doctor</p>
+            <p>Book Appointment</p>
+        </div>
+        <div>
+            <h3>Departments</h3>
+            <p>Cardiology</p>
+            <p>Neurology</p>
+        </div>
+    </div>
+</div>
+
+<script>
+// ---------------- DOCTOR SLIDER ----------------
+const slider = document.getElementById("slider");
+
+// clone for infinite loop
+slider.innerHTML += slider.innerHTML;
+
+let position = 0;
+let speed = 0.5;
+let isPaused = false;
+
+slider.addEventListener("mouseenter", () => isPaused = true);
+slider.addEventListener("mouseleave", () => isPaused = false);
+
+function animateDoctor() {
+    if (!isPaused) {
+        position += speed;
+
+        if (position >= slider.scrollWidth / 2) {
+            position = 0;
+        }
+
+        slider.style.transform = `translateX(-${position}px)`;
+    }
+
+    requestAnimationFrame(animateDoctor);
+}
+
+animateDoctor();
+
+
+// ---------------- FACILITY SLIDER (🔥 NEW) ----------------
+const facilitySlider = document.querySelectorAll(".slider")[0]; // first slider = facilities
+
+facilitySlider.innerHTML += facilitySlider.innerHTML;
+
+let fPosition = 0;
+let fSpeed = 0.5;
+let fPaused = false;
+
+facilitySlider.addEventListener("mouseenter", () => fPaused = true);
+facilitySlider.addEventListener("mouseleave", () => fPaused = false);
+
+function animateFacility() {
+    if (!fPaused) {
+        fPosition += fSpeed;
+
+        if (fPosition >= facilitySlider.scrollWidth / 2) {
+            fPosition = 0;
+        }
+
+        facilitySlider.style.transform = `translateX(-${fPosition}px)`;
+    }
+
+    requestAnimationFrame(animateFacility);
+}
+
+animateFacility();
+</script>
+
+</body>
+</html>

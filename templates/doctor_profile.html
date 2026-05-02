@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctor Profile</title>
+</head>
+<body style="font-family:Segoe UI; text-align:center; background:#f4f7fb;">
+
+<div style="margin:50px auto; width:300px; background:white; padding:30px; border-radius:15px;">
+    <img src="{{ doctor.image }}" style="width:100px; border-radius:50%;">
+    <h2>{{ doctor.name }}</h2>
+    <p>{{ doctor.specialization }}</p>
+    <p><b>Experience:</b> {{ doctor.experience }} years</p>
+
+    <br>
+    <a href="/dashboard">⬅ Back</a>
+</div>
+
+</body>
+</html>
